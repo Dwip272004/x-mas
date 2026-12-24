@@ -177,7 +177,7 @@ input[type=range]{width:min(300px,80vw);accent-color:var(--gold);height:32px}
 const $=s=>document.querySelector(s);
 
 // Her name: type it between the quotes, or add #Name to the end of the link.
-let HER_NAME="";
+let HER_NAME="Prashtuti";
 try{HER_NAME=HER_NAME||decodeURIComponent(location.hash.slice(1)).replace(/-/g,' ')}catch(e){}
 if(HER_NAME)document.querySelectorAll('.her').forEach(e=>e.textContent=HER_NAME.slice(0,30));
 
