@@ -39,7 +39,7 @@ svg{display:block;max-width:100%}
 .wear{opacity:0;transform:translateY(-14px);transition:.35s}
 .wear.on{opacity:1;transform:none}
 /* momos */
-#momos{overflow:hidden}
+#momos,#mirror{overflow:hidden}
 .steamer{position:relative;width:min(340px,90vw);aspect-ratio:1;border-radius:50%;background:repeating-linear-gradient(90deg,#d9a866 0 16px,#c38f4f 16px 19px);border:16px solid #a8743c;box-shadow:0 0 0 5px #7d5328,0 24px 50px #0008}
 .momo{position:absolute;width:31%;transform:translate(-50%,-50%);transition:transform .25s}
 .momo:hover{transform:translate(-50%,-56%)}
@@ -49,7 +49,20 @@ svg{display:block;max-width:100%}
 #lid.off{transform:translate(90%,-60%) rotate(50deg);opacity:0;pointer-events:none}
 /* smile */
 #face{width:min(300px,80vw)}
-input[type=range]{width:min(300px,80vw);accent-color:var(--gold);height:32px}
+.stage{position:relative;--s:0}
+.stage::before{content:"";position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(circle,#ffd98a88,#ff5c8a33 45%,transparent 70%);opacity:var(--s);transform:scale(calc(.6 + var(--s) * .6))}
+#face{position:relative;touch-action:none;cursor:grab;overflow:visible}
+#face:active{cursor:grabbing}
+#head{transform-origin:150px 225px;transition:transform .15s}
+.laugh #head{animation:giggle .45s ease-in-out infinite}
+.laugh .ear{animation-duration:.9s}
+@keyframes giggle{25%{transform:rotate(-4deg) translateY(-6px)}75%{transform:rotate(4deg) translateY(-2px)}}
+input[type=range]{-webkit-appearance:none;appearance:none;width:min(320px,84vw);height:18px;border-radius:99px;background:linear-gradient(90deg,#f2c56b,#ff5c8a) 0/var(--fill,0%) 100% no-repeat,#ffffff2e}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;border:0;cursor:grab;background:var(--momo) center/contain no-repeat;transform:rotate(calc(var(--turn,0) * 1deg))}
+input[type=range]::-moz-range-thumb{width:52px;height:52px;border:0;cursor:grab;background:var(--momo) center/contain no-repeat}
+.scale{display:flex;justify-content:space-between;width:min(320px,84vw);font-size:.8rem}
+.scale span{opacity:.45;transition:.25s}
+.scale span.now{opacity:1;color:var(--gold);transform:scale(1.25)}
 .moons{font-size:1.6rem;letter-spacing:.5em;color:var(--gold);transition:opacity .2s;opacity:0}
 /* receipt */
 .receipt{font-family:'Courier Prime',monospace;background:var(--cream);color:#3b2233;width:min(340px,90vw);padding:26px 20px 30px;text-align:left;font-size:.9rem;box-shadow:0 24px 50px #0008;clip-path:inset(0 0 100% 0);transition:clip-path 2.6s steps(26)}
@@ -205,7 +218,7 @@ input[type=range]{width:min(300px,80vw);accent-color:var(--gold);height:32px}
   <div class="eyebrow">Floor 6 · The honest mirror</div>
   <h2>Now, about <em>those eyes</em></h2>
   <div class="moons" id="moons" aria-hidden="true">✦☾✦</div>
-  <svg id="face" viewBox="0 0 300 240" role="img" aria-label="A capybara smiling">
+  <div class="stage" id="stage"><svg id="face" viewBox="0 0 300 240" role="img" aria-label="A capybara. Drag up to make her smile, tap a cheek to boop."><g id="head">
     <ellipse class="ear" cx="80" cy="45" rx="19" ry="25" fill="#8a5a36"/><ellipse class="ear" cx="220" cy="45" rx="19" ry="25" fill="#8a5a36"/>
     <rect x="62" y="35" width="176" height="195" rx="78" fill="#b57e4f"/>
     <path id="eyeL" stroke="#2b160c" stroke-width="7" fill="none" stroke-linecap="round"/><path id="eyeR" stroke="#2b160c" stroke-width="7" fill="none" stroke-linecap="round"/>
@@ -213,9 +226,10 @@ input[type=range]{width:min(300px,80vw);accent-color:var(--gold);height:32px}
     <ellipse cx="128" cy="148" rx="6" ry="8" fill="#2b160c"/><ellipse cx="172" cy="148" rx="6" ry="8" fill="#2b160c"/>
     <path id="mouth" stroke="#2b160c" stroke-width="4" fill="none" stroke-linecap="round"/>
     <g id="blush" fill="#ff8fa3"><ellipse cx="90" cy="135" rx="17" ry="11"/><ellipse cx="210" cy="135" rx="17" ry="11"/></g>
-  </svg>
-  <label for="smile" class="eyebrow">slide to make her smile</label>
+  </g></svg></div>
+  <label for="smile" class="eyebrow">slide the momo · drag her face up · boop her cheeks</label>
   <input type="range" id="smile" min="0" max="100" value="0">
+  <div class="scale" aria-hidden="true"><span>sleepy</span><span>shy</span><span>grin</span><span>giggle</span><span>MOONS</span></div>
   <p class="hand" id="eyes" aria-live="polite">Small eyes. Capybaras have them too, and the whole internet adores them.</p>
 </section>
 
@@ -322,13 +336,39 @@ spots.forEach(([l,t],i)=>{const b=document.createElement('button');b.className='
 $('#lid').onclick=()=>{$('#lid').classList.add('off');$('#lid').disabled=true;document.querySelectorAll('.momo').forEach(m=>m.disabled=false);$('#wish').textContent="Tap a momo."};
 
 // smile: little eyes turn into crescent moons
-function smile(){const s=$('#smile').value/100,y=100-17*s;if(s>.95)stamp('smile');
+const slider=$('#smile'),face=$('#face');let level=-1,moonTimer=0,boops=0;
+slider.style.setProperty('--momo',`url("data:image/svg+xml,${encodeURIComponent(momo.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))}")`);
+function above(el,t){const b=el.getBoundingClientRect();pop(b.left+b.width*(.15+Math.random()*.7),b.top+b.height*(.2+Math.random()*.4),t)}
+function smile(){const s=slider.value/100,y=100-17*s;
   $('#eyeL').setAttribute('d',`M102 100Q114 ${y} 126 100`);$('#eyeR').setAttribute('d',`M174 100Q186 ${y} 198 100`);
-  $('#mouth').setAttribute('d',`M132 180Q150 ${181+22*s} 168 180`);
+  const open=s>.75;
+  $('#mouth').setAttribute('d',open?`M126 176Q150 ${184+38*s} 174 176Q150 184 126 176Z`:`M132 180Q150 ${181+22*s} 168 180`);
+  $('#mouth').setAttribute('fill',open?'#7a2338':'none');
   $('#blush').style.opacity=.2+.7*s;$('#moons').style.opacity=s;
-  $('#eyes').textContent=s<.05?"Small eyes. Capybaras have them too, and the whole internet adores them."
-    :s<.5?"Keep going…":s<.95?"There it is. Watch them curve.":"Little crescent moons. Big eyes can't do that. This is my favourite part of your face."}
-$('#smile').oninput=smile;smile();
+  $('#blush').querySelectorAll('ellipse').forEach(e=>{e.setAttribute('rx',17+8*s);e.setAttribute('ry',11+5*s)});
+  $('#head').style.transform=`scale(${1+.07*s},${1+.03*s}) rotate(${Math.sin(s*9)*3}deg)`;
+  $('#stage').style.setProperty('--s',s);slider.style.setProperty('--fill',s*100+'%');slider.style.setProperty('--turn',s*360);
+  const now=s<.05?0:s<.35?1:s<.65?2:s<.95?3:4;
+  document.querySelectorAll('.scale span').forEach((e,i)=>e.classList.toggle('now',i===now));
+  if(now===level)return;
+  const up=now>level&&level>=0;level=now;
+  $('#eyes').textContent=["Small eyes. Capybaras have them too, and the whole internet adores them.",
+    "Oh? A tiny shy one. Keep going…","There it is. Watch those eyes start to curve.",
+    "Giggling now. The eyes are almost gone!",
+    "Little crescent moons. Big eyes can't do that. This is my favourite part of your face."][now];
+  $('#stage').classList.toggle('laugh',now===4);
+  clearInterval(moonTimer);
+  if(up){if(navigator.vibrate)navigator.vibrate(now===4?[30,40,30]:15);above(face,['','🌸','✨','💕','🌙'][now])}
+  if(now===4){stamp('smile');burst(50);moonTimer=setInterval(()=>above(face,['🌙','💖','✨','😆'][Math.random()*4|0]),350)}}
+slider.oninput=smile;smile();
+let drag=null;
+face.onpointerdown=e=>{face.setPointerCapture(e.pointerId);drag={y:e.clientY,v:+slider.value,moved:false};
+  const b=face.getBoundingClientRect(),fx=(e.clientX-b.left)/b.width,fy=(e.clientY-b.top)/b.height;
+  drag.cheek=fy>.42&&fy<.72&&(fx>.22&&fx<.38||fx>.62&&fx<.78)};
+face.onpointermove=e=>{if(!drag)return;const d=drag.y-e.clientY;if(Math.abs(d)>6)drag.moved=true;if(drag.moved){slider.value=drag.v+d*.8;smile()}};
+face.onpointerup=e=>{if(drag&&!drag.moved&&drag.cheek){pop(e.clientX-10,e.clientY-30,'💗');boops++;slider.value=+slider.value+15;smile();
+  if(level<4)$('#eyes').textContent=['Boop!','Boop! She liked that.','Hehe, again!','Boop! Cheeks officially squishy.'][boops%4]}drag=null};
+face.onpointercancel=()=>drag=null;
 
 // momo rain
 const g=$('#game'),q=g.getContext('2d');
