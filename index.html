@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Maison Capybara</title>
+<meta name="claude:search" content="An interactive Christmas greeting card styled as a tiny boutique. Open a shopping bag, dress up a capybara, lift the lid of a momo steamer for wishes, make the capybara smile, and print a gift receipt.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Caveat:wght@500;700&family=Courier+Prime&display=swap" rel="stylesheet">
+<style>
+:root{--night:#2a0f2e;--plum:#4a1942;--berry:#c2325b;--blush:#ffd6de;--cream:#fff6ec;--gold:#f2c56b;--pine:#1f5c4a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Fraunces,Georgia,serif;color:var(--cream);background:linear-gradient(180deg,var(--night),var(--plum) 45%,#6b2150 75%,var(--night));overflow-x:hidden;text-align:center}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+section{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 20px;gap:18px}
+h1{font-size:clamp(2.4rem,10vw,4.2rem);line-height:1.02;font-weight:700}
+h2{font-size:clamp(1.7rem,7vw,2.6rem);line-height:1.1}
+em{color:var(--gold);font-weight:400}
+p{max-width:30rem;line-height:1.55;opacity:.92}
+.hand{font-family:Caveat,cursive;font-size:1.65rem;color:var(--blush);min-height:4.2rem;opacity:1;line-height:1.25}
+.eyebrow{font-family:'Courier Prime',monospace;letter-spacing:.3em;text-transform:uppercase;font-size:.72rem;color:var(--gold)}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn{background:var(--cream);color:var(--plum);padding:13px 26px;border-radius:99px;font-weight:700;box-shadow:0 8px 24px #0005;transition:transform .2s}
+.btn:active{transform:scale(.95)}
+.locked main{display:none}
+svg{display:block;max-width:100%}
+/* cover */
+#bag{width:min(290px,78vw);animation:sway 3.5s ease-in-out infinite;transform-origin:50% 10%}
+@keyframes sway{50%{transform:rotate(3deg)}}
+#peek{transform:translateY(-34px);transition:transform .8s cubic-bezier(.3,1.6,.5,1)}
+.open #peek{transform:translateY(-66px)}
+.open #bag{animation:none}
+/* fitting room */
+.arch{width:min(340px,88vw);background:radial-gradient(circle at 50% 30%,#ffe9ee,#f4a9bb);border-radius:200px 200px 22px 22px;border:7px solid var(--gold);padding:18px 8px 0;box-shadow:0 20px 50px #0007}
+.rack{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:380px}
+.chip{border:1.5px solid #ffffff66;border-radius:99px;padding:8px 14px;font-size:.92rem}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--night);font-weight:700}
+.wear{opacity:0;transform:translateY(-14px);transition:.35s}
+.wear.on{opacity:1;transform:none}
+/* momos */
+#momos{overflow:hidden}
+.steamer{position:relative;width:min(340px,90vw);aspect-ratio:1;border-radius:50%;background:repeating-linear-gradient(90deg,#d9a866 0 16px,#c38f4f 16px 19px);border:16px solid #a8743c;box-shadow:0 0 0 5px #7d5328,0 24px 50px #0008}
+.momo{position:absolute;width:31%;transform:translate(-50%,-50%);transition:transform .25s}
+.momo:hover{transform:translate(-50%,-56%)}
+.momo.done{filter:drop-shadow(0 0 10px var(--gold))}
+#lid{position:absolute;inset:-18px;border-radius:50%;background:repeating-conic-gradient(#cf9a58 0 8deg,#bb8445 8deg 10deg);border:14px solid #a8743c;color:var(--night);font-weight:700;font-size:1.2rem;z-index:2;transition:transform .9s cubic-bezier(.5,0,.3,1),opacity .9s}
+#lid span{background:var(--cream);padding:10px 18px;border-radius:99px}
+#lid.off{transform:translate(90%,-60%) rotate(50deg);opacity:0;pointer-events:none}
+/* smile */
+#face{width:min(300px,80vw)}
+input[type=range]{width:min(300px,80vw);accent-color:var(--gold);height:32px}
+.moons{font-size:1.6rem;letter-spacing:.5em;color:var(--gold);transition:opacity .2s;opacity:0}
+/* receipt */
+.receipt{font-family:'Courier Prime',monospace;background:var(--cream);color:#3b2233;width:min(340px,90vw);padding:26px 20px 30px;text-align:left;font-size:.9rem;box-shadow:0 24px 50px #0008;clip-path:inset(0 0 100% 0);transition:clip-path 2.6s steps(26)}
+.receipt.print{clip-path:inset(0 0 0 0)}
+.receipt h3{text-align:center;font-size:1.1rem}
+.receipt hr{border:0;border-top:2px dashed #3b223355;margin:12px 0}
+.row{display:flex;justify-content:space-between;gap:12px;margin:7px 0}
+.row span:last-child{white-space:nowrap}
+.bars{height:36px;background:repeating-linear-gradient(90deg,#3b2233 0 2px,transparent 2px 5px,#3b2233 5px 9px,transparent 9px 11px);margin:14px 20px 6px}
+#finale{display:none;flex-direction:column;align-items:center;gap:16px}
+#finale.show{display:flex;animation:rise 1s both}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="locked">
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<section id="cover">
+  <div class="eyebrow">Maison Capybara · Christmas Eve</div>
+  <h1>A tiny boutique,<br><em>open for one.</em></h1>
+  <p>Only one customer is on the guest list tonight, <b class="her">pretty girl</b>.</p>
+  <button id="open" aria-label="Open your shopping bag">
+    <svg id="bag" viewBox="0 0 240 270">
+      <path d="M80 112C80 40 160 40 160 112" fill="none" stroke="#f2c56b" stroke-width="8"/>
+      <g id="peek">
+        <ellipse cx="82" cy="100" rx="13" ry="17" fill="#8a5a36"/><ellipse cx="158" cy="100" rx="13" ry="17" fill="#8a5a36"/>
+        <rect x="70" y="95" width="100" height="100" rx="42" fill="#b57e4f"/>
+        <path d="M76 108Q118 40 168 92Z" fill="#c2325b"/><circle cx="170" cy="94" r="11" fill="#fff"/><rect x="72" y="100" width="96" height="14" rx="7" fill="#fff"/>
+        <path d="M91 130q7 5 14 0M135 130q7 5 14 0" stroke="#2b160c" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <rect x="92" y="139" width="56" height="40" rx="20" fill="#9a6840"/>
+        <circle cx="108" cy="153" r="4" fill="#2b160c"/><circle cx="132" cy="153" r="4" fill="#2b160c"/>
+      </g>
+      <path d="M42 128H198L212 262H28Z" fill="#c2325b"/><path d="M42 128H198L200 146H40Z" fill="#a82349"/>
+      <text x="120" y="204" text-anchor="middle" fill="#fff6ec" font-family="Fraunces,serif" font-style="italic" font-size="26">for you</text>
+      <text x="120" y="232" text-anchor="middle" fill="#f2c56b" font-size="18">✦ ✦ ✦</text>
+    </svg>
+  </button>
+  <div class="eyebrow" id="tap">tap the bag</div>
+</section>
+
+<main>
+<section id="fitting">
+  <div class="eyebrow">Floor 1 · The fitting room</div>
+  <h2>Your stylist needs <em>your opinion</em></h2>
+  <div class="arch">
+    <svg viewBox="0 0 300 320" role="img" aria-label="A capybara trying on outfits">
+      <ellipse cx="150" cy="300" rx="100" ry="12" fill="#0002"/>
+      <ellipse cx="150" cy="240" rx="82" ry="66" fill="#a87148"/>
+      <ellipse cx="112" cy="298" rx="24" ry="11" fill="#7c4f2f"/><ellipse cx="188" cy="298" rx="24" ry="11" fill="#7c4f2f"/>
+      <g class="wear" data-k="dress"><path d="M95 200Q150 222 205 200L244 292Q150 316 56 292Z" fill="#c2325b"/><path d="M62 280Q150 304 238 280" stroke="#fff6ec" stroke-width="9" fill="none" stroke-dasharray="1 17" stroke-linecap="round"/></g>
+      <ellipse cx="92" cy="70" rx="17" ry="22" fill="#8a5a36"/><ellipse cx="208" cy="70" rx="17" ry="22" fill="#8a5a36"/>
+      <rect x="78" y="64" width="144" height="146" rx="62" fill="#b57e4f"/>
+      <path d="M108 112q9 6 18 0M174 112q9 6 18 0" stroke="#2b160c" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <rect x="108" y="126" width="84" height="62" rx="31" fill="#9a6840"/>
+      <ellipse cx="132" cy="146" rx="5" ry="7" fill="#2b160c"/><ellipse cx="168" cy="146" rx="5" ry="7" fill="#2b160c"/>
+      <path d="M138 170q12 9 24 0" stroke="#2b160c" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="100" cy="142" rx="12" ry="8" fill="#ff8fa3" opacity=".6"/><ellipse cx="200" cy="142" rx="12" ry="8" fill="#ff8fa3" opacity=".6"/>
+      <g class="wear" data-k="scarf"><path d="M96 190Q150 222 204 190L208 208Q150 244 92 208Z" fill="#1f5c4a"/><path d="M176 214l18 62-24 5-12-60Z" fill="#1f5c4a"/></g>
+      <g class="wear" data-k="pearls"><path d="M102 190Q150 236 198 190" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="0 14"/></g>
+      <g class="wear" data-k="shades" stroke="#2b160c" stroke-width="5"><circle cx="117" cy="112" r="21" fill="#ff5c8a99"/><circle cx="183" cy="112" r="21" fill="#ff5c8a99"/><path d="M138 110h24" fill="none"/></g>
+      <g class="wear" data-k="santa"><path d="M94 76Q142-8 222 46Q190 46 204 76Z" fill="#c2325b"/><rect x="88" y="66" width="124" height="18" rx="9" fill="#fff"/><circle cx="224" cy="48" r="14" fill="#fff"/></g>
+      <g class="wear" data-k="tiara"><path d="M108 68l6-32 18 18 18-32 18 32 18-18 6 32Z" fill="#f2c56b"/><circle cx="150" cy="52" r="6" fill="#c2325b"/></g>
+      <g class="wear" data-k="bow" fill="#ff5c8a"><path d="M200 66l-34-20v40ZM200 66l34-20v40Z"/><circle cx="200" cy="66" r="9"/></g>
+      <g class="wear" data-k="bags"><path d="M38 232q14-30 28 0M236 232q14-30 28 0" stroke="#3b2233" stroke-width="4" fill="none"/><path d="M28 230h48l5 56H23Z" fill="#f2c56b"/><path d="M226 230h48l5 56h-58Z" fill="#fff6ec"/></g>
+    </svg>
+  </div>
+  <div class="rack" id="rack"></div>
+  <p class="hand" id="verdict" aria-live="polite">Pick something. She refuses to step out until you do.</p>
+</section>
+
+<section id="momos">
+  <div class="eyebrow">Floor 2 · The momo counter</div>
+  <h2>Six momos, <em>six wishes</em></h2>
+  <div class="steamer" id="steamer"><button id="lid"><span>Lift the lid</span></button></div>
+  <p class="hand" id="wish" aria-live="polite">Freshly steamed. No sharing required.</p>
+</section>
+
+<section id="mirror">
+  <div class="eyebrow">Floor 3 · The honest mirror</div>
+  <h2>Now, about <em>those eyes</em></h2>
+  <div class="moons" id="moons" aria-hidden="true">✦☾✦</div>
+  <svg id="face" viewBox="0 0 300 240" role="img" aria-label="A capybara smiling">
+    <ellipse cx="80" cy="45" rx="19" ry="25" fill="#8a5a36"/><ellipse cx="220" cy="45" rx="19" ry="25" fill="#8a5a36"/>
+    <rect x="62" y="35" width="176" height="195" rx="78" fill="#b57e4f"/>
+    <path id="eyeL" stroke="#2b160c" stroke-width="7" fill="none" stroke-linecap="round"/><path id="eyeR" stroke="#2b160c" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <rect x="102" y="122" width="96" height="80" rx="38" fill="#9a6840"/>
+    <ellipse cx="128" cy="148" rx="6" ry="8" fill="#2b160c"/><ellipse cx="172" cy="148" rx="6" ry="8" fill="#2b160c"/>
+    <path id="mouth" stroke="#2b160c" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g id="blush" fill="#ff8fa3"><ellipse cx="90" cy="135" rx="17" ry="11"/><ellipse cx="210" cy="135" rx="17" ry="11"/></g>
+  </svg>
+  <label for="smile" class="eyebrow">slide to make her smile</label>
+  <input type="range" id="smile" min="0" max="100" value="0">
+  <p class="hand" id="eyes" aria-live="polite">Small eyes. Capybaras have them too, and the whole internet adores them.</p>
+</section>
+
+<section id="checkout">
+  <div class="eyebrow">Ground floor · Checkout</div>
+  <h2>Your total, <em class="her">pretty girl</em></h2>
+  <button class="btn" id="print">Print my receipt</button>
+  <div class="receipt" id="receipt">
+    <h3>MAISON CAPYBARA</h3>
+    <div style="text-align:center">24 DEC · Customer no. 1 of 1</div><hr>
+    <div class="row"><span>1 x Eyes that become moons</span><span>rare</span></div>
+    <div class="row"><span>1 x Outfit that looks better on you</span><span>always</span></div>
+    <div class="row"><span>∞ x Momos, extra chutney</span><span>paid</span></div>
+    <div class="row"><span>1 x Capybara-level calm</span><span>free</span></div>
+    <div class="row"><span>1 x Excuse to go shopping</span><span>approved</span></div>
+    <div class="row"><span>1 x Person who's glad you exist</span><span>yours</span></div><hr>
+    <div class="row"><b>TOTAL</b><b>PRICELESS</b></div><hr>
+    <div style="text-align:center">No returns. No exchanges.<br>You're a limited edition.</div>
+    <div class="bars"></div>
+    <div style="text-align:center">THANK YOU FOR BEING YOU</div>
+  </div>
+  <div id="finale">
+    <h1>Merry Christmas,<br><em class="her">pretty girl</em></h1>
+    <p>I hope your year is full of new dresses, hot momos, and so many happy days that your eyes keep disappearing into little moons.</p>
+    <p class="hand">You don't have to dress up to be pretty.<br>But it's very fun to watch you do it. ♡</p>
+    <button class="btn" id="again">Shower me with more snow</button>
+  </div>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+
+// Her name: type it between the quotes, or add #Name to the end of the link.
+let HER_NAME="";
+try{HER_NAME=HER_NAME||decodeURIComponent(location.hash.slice(1)).replace(/-/g,' ')}catch(e){}
+if(HER_NAME)document.querySelectorAll('.her').forEach(e=>e.textContent=HER_NAME.slice(0,30));
+
+// snow and confetti
+const c=$('#snow'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let bits=[];
+function size(){c.width=innerWidth;c.height=innerHeight}
+size();addEventListener('resize',size);
+const flake=()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2+.6,v:Math.random()*.6+.25,p:Math.random()*6});
+for(let i=0;i<70;i++)bits.push(flake());
+function burst(n=110){if(still)return;const col=['#f2c56b','#ffd6de','#ff5c8a','#fff'],icon=['♡','✦','🥟','🛍️','❄'];
+  for(let i=0;i<n;i++)bits.push({x:Math.random()*c.width,y:-Math.random()*c.height*.8,v:Math.random()*3+2,p:Math.random()*6,t:icon[i%5],c:col[i%4],burst:1})}
+function draw(){x.clearRect(0,0,c.width,c.height);
+  bits=bits.filter(b=>!b.burst||b.y<c.height+30);
+  for(const b of bits){b.y+=b.v;b.p+=.02;b.x+=Math.sin(b.p)*.4;
+    if(b.burst){x.fillStyle=b.c;x.font='18px serif';x.fillText(b.t,b.x,b.y)}
+    else{if(b.y>c.height)b.y=-5;x.fillStyle='#ffffffaa';x.beginPath();x.arc(b.x,b.y,b.r,0,7);x.fill()}}
+  if(!still)requestAnimationFrame(draw)}
+draw();
+
+$('#open').onclick=()=>{
+  if(!document.body.classList.contains('locked'))return $('#fitting').scrollIntoView();
+  document.body.classList.remove('locked');$('#cover').classList.add('open');
+  $('#tap').textContent='come in ↓';burst(70);
+  setTimeout(()=>$('#fitting').scrollIntoView(),1400);
+};
+
+// fitting room
+const items={santa:['Santa hat',"Festive. Iconic. The North Pole called, they want to hire her."],
+  tiara:['Tiara',"A crown? Correct. Some people are just born to wear one (hi)."],
+  bow:['Pink bow',"One bow and suddenly she's unbearably cute. Sound familiar?"],
+  shades:['Shades',"Too glamorous for this mall. Paparazzi outside."],
+  dress:['Party dress',"She twirled. Twice. You taught her that."],
+  pearls:['Pearls',"Classy. She's now only accepting compliments in French."],
+  scarf:['Scarf',"Cosy chic. Perfect for a December momo run."],
+  bags:['Shopping bags',"Retail therapy complete. Zero regrets, several receipts."]};
+const hats=['santa','tiara','bow'];
+function wear(k,on){$(`[data-k=${k}]`).classList.toggle('on',on);$(`[data-i=${k}]`).setAttribute('aria-pressed',on)}
+for(const [k,[label,line]] of Object.entries(items)){
+  const b=document.createElement('button');b.className='chip';b.dataset.i=k;b.textContent=label;b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';if(on&&hats.includes(k))hats.forEach(h=>wear(h,false));
+    wear(k,on);$('#verdict').textContent=on?line:"Taking it off? Bold. She trusts your taste."};
+  $('#rack').append(b);
+}
+
+// momos
+const wishes=["May every outfit you try on fit like it was made for you.",
+  "May your momos always be hot and your chutney exactly spicy enough.",
+  "May you find the perfect thing, and may it be on sale.",
+  "May you have capybara energy: unbothered, adored, well rested.",
+  "May you look in the mirror and see what I see. It's really lovely.",
+  "May next Christmas find you even happier than this one."];
+const spots=[[50,20],[77,35],[77,66],[50,80],[23,66],[23,35]];let eaten=new Set();
+const momo=`<svg viewBox="0 0 100 90"><ellipse cx="50" cy="80" rx="42" ry="7" fill="#0002"/><path d="M8 62C8 34 34 30 50 8C66 30 92 34 92 62C92 86 8 86 8 62Z" fill="#fff1da" stroke="#d9b88c" stroke-width="3"/><path d="M50 12Q42 30 28 40M50 12Q50 28 48 40M50 12Q58 30 72 40" stroke="#d9b88c" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M33 59q5 4 10 0M57 59q5 4 10 0M45 66q5 5 10 0" stroke="#4a2a1a" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#ff8fa3" opacity=".7"><circle cx="26" cy="66" r="6"/><circle cx="74" cy="66" r="6"/></g></svg>`;
+spots.forEach(([l,t],i)=>{const b=document.createElement('button');b.className='momo';b.style.left=l+'%';b.style.top=t+'%';b.innerHTML=momo;b.setAttribute('aria-label','Momo '+(i+1));b.disabled=true;
+  b.onclick=()=>{b.classList.add('done');eaten.add(i);$('#wish').textContent=wishes[i];if(eaten.size===6){burst(60);$('#wish').textContent=wishes[i]+" (All six opened. All six yours.)"}};
+  $('#steamer').append(b)});
+$('#lid').onclick=()=>{$('#lid').classList.add('off');$('#lid').disabled=true;document.querySelectorAll('.momo').forEach(m=>m.disabled=false);$('#wish').textContent="Tap a momo."};
+
+// smile: little eyes turn into crescent moons
+function smile(){const s=$('#smile').value/100,y=100-17*s;
+  $('#eyeL').setAttribute('d',`M102 100Q114 ${y} 126 100`);$('#eyeR').setAttribute('d',`M174 100Q186 ${y} 198 100`);
+  $('#mouth').setAttribute('d',`M132 180Q150 ${181+22*s} 168 180`);
+  $('#blush').style.opacity=.2+.7*s;$('#moons').style.opacity=s;
+  $('#eyes').textContent=s<.05?"Small eyes. Capybaras have them too, and the whole internet adores them."
+    :s<.5?"Keep going…":s<.95?"There it is. Watch them curve.":"Little crescent moons. Big eyes can't do that. This is my favourite part of your face."}
+$('#smile').oninput=smile;smile();
+
+$('#print').onclick=()=>{$('#print').hidden=true;$('#receipt').classList.add('print');
+  setTimeout(()=>{$('#finale').classList.add('show');burst()},still?0:2800)};
+$('#again').onclick=()=>burst(160);
+</script>
+</body>
+</html>
