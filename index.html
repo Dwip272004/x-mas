@@ -62,11 +62,52 @@ input[type=range]{width:min(300px,80vw);accent-color:var(--gold);height:32px}
 #finale{display:none;flex-direction:column;align-items:center;gap:16px}
 #finale.show{display:flex;animation:rise 1s both}
 @keyframes rise{from{opacity:0;transform:translateY(30px)}}
+/* capybara life */
+.ear{transform-box:fill-box;transform-origin:50% 90%;animation:twitch 4s infinite}
+.ear+.ear{animation-delay:.25s}
+@keyframes twitch{0%,86%,94%,100%{transform:none}90%{transform:rotate(-16deg)}97%{transform:rotate(12deg)}}
+.breathe{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 2.8s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.025,.975)}}
+#peek .ear{animation-duration:3s}
+.tappable{cursor:pointer}
+.jump{animation:jump .7s}
+@keyframes jump{30%{transform:translateY(-34px) rotate(-6deg)}60%{transform:translateY(0) rotate(5deg) scale(1.06,.94)}}
+.pop{position:fixed;font-size:1.6rem;pointer-events:none;z-index:8;animation:pop 1.1s ease-out forwards}
+@keyframes pop{to{transform:translateY(-110px) scale(1.5);opacity:0}}
+#sleigh{position:fixed;left:-190px;top:9%;width:170px;z-index:6;pointer-events:none;animation:fly 17s linear 3s infinite}
+@keyframes fly{0%{transform:translate(0,0)}12%{transform:translate(calc(25vw + 45px),-22px)}24%{transform:translate(calc(50vw + 95px),12px)}45%,100%{transform:translate(calc(100vw + 260px),-30px)}}
+/* stamps and games */
+#stamps{position:fixed;right:10px;bottom:10px;z-index:7;background:var(--cream);color:var(--plum);border-radius:99px;padding:8px 14px;font-size:.85rem;font-weight:700;box-shadow:0 6px 18px #0006}
+.locked #stamps{display:none}
+#game{position:relative;z-index:6;width:min(340px,92vw);aspect-ratio:34/42;border-radius:22px;border:6px solid var(--gold);background:linear-gradient(#17284a,#4a1942);touch-action:none}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(320px,90vw)}
+.card{aspect-ratio:1;border-radius:16px;background:var(--berry);border:2px solid var(--gold);font-size:2.3rem;transition:transform .25s,background .25s}
+.card.up{background:var(--cream);transform:rotateY(180deg)}
+.card.up span{display:block;transform:rotateY(180deg)}
+#tree{width:min(330px,90vw);cursor:pointer;touch-action:manipulation}
+.orn{transform-box:fill-box;transform-origin:50% 0;animation:swing 2s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+.lit .orn circle{animation:twinkle .9s infinite alternate}
+.lit .orn:nth-child(even) circle{animation-delay:.45s}
+@keyframes twinkle{to{filter:brightness(1.6) drop-shadow(0 0 7px #fff3b0)}}
+#secret{display:none;background:var(--cream);color:var(--plum);border-radius:20px;padding:22px;max-width:330px;border:4px dashed var(--berry)}
+#secret.show{display:block;animation:rise 1s both}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body class="locked">
 <canvas id="snow" aria-hidden="true"></canvas>
+<svg id="sleigh" viewBox="0 0 170 100" aria-hidden="true">
+  <path d="M4 40Q40 60 70 56" stroke="#f2c56b" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round"/>
+  <ellipse cx="102" cy="62" rx="24" ry="20" fill="#a87148"/>
+  <ellipse class="ear" cx="101" cy="22" rx="6" ry="9" fill="#8a5a36"/><ellipse class="ear" cx="128" cy="22" rx="6" ry="9" fill="#8a5a36"/>
+  <rect x="93" y="21" width="44" height="42" rx="18" fill="#b57e4f"/><rect x="108" y="40" width="33" height="20" rx="10" fill="#9a6840"/>
+  <path d="M104 35q4 3 8 0" stroke="#2b160c" stroke-width="3" fill="none"/>
+  <path d="M95 25Q103-4 136 17Q124 17 130 26Z" fill="#c2325b"/><rect x="93" y="22" width="42" height="7" rx="3" fill="#fff"/><circle cx="137" cy="18" r="5" fill="#fff"/>
+  <rect x="62" y="46" width="24" height="22" fill="#1f5c4a"/><path d="M74 46v22M62 56h24" stroke="#f2c56b" stroke-width="3"/>
+  <path d="M55 62H150Q146 86 120 86H72Q57 86 55 62Z" fill="#c2325b"/>
+  <path d="M60 96H145Q164 94 158 78M80 86v10M125 86v10" stroke="#f2c56b" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>
 
 <section id="cover">
   <div class="eyebrow">Maison Capybara · Christmas Eve</div>
@@ -76,7 +117,7 @@ input[type=range]{width:min(300px,80vw);accent-color:var(--gold);height:32px}
     <svg id="bag" viewBox="0 0 240 270">
       <path d="M80 112C80 40 160 40 160 112" fill="none" stroke="#f2c56b" stroke-width="8"/>
       <g id="peek">
-        <ellipse cx="82" cy="100" rx="13" ry="17" fill="#8a5a36"/><ellipse cx="158" cy="100" rx="13" ry="17" fill="#8a5a36"/>
+        <ellipse class="ear" cx="82" cy="100" rx="13" ry="17" fill="#8a5a36"/><ellipse class="ear" cx="158" cy="100" rx="13" ry="17" fill="#8a5a36"/>
         <rect x="70" y="95" width="100" height="100" rx="42" fill="#b57e4f"/>
         <path d="M76 108Q118 40 168 92Z" fill="#c2325b"/><circle cx="170" cy="94" r="11" fill="#fff"/><rect x="72" y="100" width="96" height="14" rx="7" fill="#fff"/>
         <path d="M91 130q7 5 14 0M135 130q7 5 14 0" stroke="#2b160c" stroke-width="4" fill="none" stroke-linecap="round"/>
@@ -92,16 +133,17 @@ input[type=range]{width:min(300px,80vw);accent-color:var(--gold);height:32px}
 </section>
 
 <main>
+<div id="stamps" aria-live="polite">♡ 0/6 stamps</div>
 <section id="fitting">
   <div class="eyebrow">Floor 1 · The fitting room</div>
   <h2>Your stylist needs <em>your opinion</em></h2>
   <div class="arch">
-    <svg viewBox="0 0 300 320" role="img" aria-label="A capybara trying on outfits">
-      <ellipse cx="150" cy="300" rx="100" ry="12" fill="#0002"/>
+    <svg id="model" class="tappable" viewBox="0 0 300 320" role="img" aria-label="A capybara trying on outfits">
+      <ellipse cx="150" cy="300" rx="100" ry="12" fill="#0002"/><g class="breathe">
       <ellipse cx="150" cy="240" rx="82" ry="66" fill="#a87148"/>
       <ellipse cx="112" cy="298" rx="24" ry="11" fill="#7c4f2f"/><ellipse cx="188" cy="298" rx="24" ry="11" fill="#7c4f2f"/>
       <g class="wear" data-k="dress"><path d="M95 200Q150 222 205 200L244 292Q150 316 56 292Z" fill="#c2325b"/><path d="M62 280Q150 304 238 280" stroke="#fff6ec" stroke-width="9" fill="none" stroke-dasharray="1 17" stroke-linecap="round"/></g>
-      <ellipse cx="92" cy="70" rx="17" ry="22" fill="#8a5a36"/><ellipse cx="208" cy="70" rx="17" ry="22" fill="#8a5a36"/>
+      <ellipse class="ear" cx="92" cy="70" rx="17" ry="22" fill="#8a5a36"/><ellipse class="ear" cx="208" cy="70" rx="17" ry="22" fill="#8a5a36"/>
       <rect x="78" y="64" width="144" height="146" rx="62" fill="#b57e4f"/>
       <path d="M108 112q9 6 18 0M174 112q9 6 18 0" stroke="#2b160c" stroke-width="5" fill="none" stroke-linecap="round"/>
       <rect x="108" y="126" width="84" height="62" rx="31" fill="#9a6840"/>
@@ -115,8 +157,10 @@ input[type=range]{width:min(300px,80vw);accent-color:var(--gold);height:32px}
       <g class="wear" data-k="tiara"><path d="M108 68l6-32 18 18 18-32 18 32 18-18 6 32Z" fill="#f2c56b"/><circle cx="150" cy="52" r="6" fill="#c2325b"/></g>
       <g class="wear" data-k="bow" fill="#ff5c8a"><path d="M200 66l-34-20v40ZM200 66l34-20v40Z"/><circle cx="200" cy="66" r="9"/></g>
       <g class="wear" data-k="bags"><path d="M38 232q14-30 28 0M236 232q14-30 28 0" stroke="#3b2233" stroke-width="4" fill="none"/><path d="M28 230h48l5 56H23Z" fill="#f2c56b"/><path d="M226 230h48l5 56h-58Z" fill="#fff6ec"/></g>
+      </g>
     </svg>
   </div>
+  <div class="eyebrow">psst, tap her</div>
   <div class="rack" id="rack"></div>
   <p class="hand" id="verdict" aria-live="polite">Pick something. She refuses to step out until you do.</p>
 </section>
@@ -128,12 +172,41 @@ input[type=range]{width:min(300px,80vw);accent-color:var(--gold);height:32px}
   <p class="hand" id="wish" aria-live="polite">Freshly steamed. No sharing required.</p>
 </section>
 
+<section id="catch">
+  <div class="eyebrow">Floor 3 · The rooftop</div>
+  <h2>Momo <em>rain</em></h2>
+  <p>Drag the capybara. Catch momos (+1) and gifts (+3). Dodge the coal.</p>
+  <canvas id="game" width="340" height="420" aria-label="Catching game. Use the arrow keys or drag."></canvas>
+  <button class="btn" id="play">Start the momo rain</button>
+  <p class="hand" id="score" aria-live="polite">25 seconds. Eat responsibly.</p>
+</section>
+
+<section id="match">
+  <div class="eyebrow">Floor 4 · The dressing table</div>
+  <h2>Find the <em>pairs</em></h2>
+  <div class="cards" id="cards"></div>
+  <p class="hand" id="moves" aria-live="polite">Six pairs of your favourite things.</p>
+</section>
+
+<section id="deco">
+  <div class="eyebrow">Floor 5 · The Christmas window</div>
+  <h2>Dress up <em>the tree</em></h2>
+  <svg id="tree" viewBox="0 0 300 360" role="button" tabindex="0" aria-label="Christmas tree. Tap to hang ornaments.">
+    <rect x="132" y="300" width="36" height="40" fill="#7c4f2f"/>
+    <path d="M150 40L225 145H190L255 230H215L280 310H20L85 230H45L110 145H75Z" fill="#1f5c4a" stroke="#2f8066" stroke-width="5" stroke-linejoin="round"/>
+    <g id="orns"></g>
+    <text id="star" x="150" y="52" text-anchor="middle" font-size="46" fill="#6b5a66">★</text>
+    <g class="breathe"><ellipse class="ear" cx="232" cy="286" rx="8" ry="11" fill="#8a5a36"/><ellipse class="ear" cx="268" cy="286" rx="8" ry="11" fill="#8a5a36"/><rect x="222" y="283" width="56" height="62" rx="26" fill="#b57e4f"/><path d="M232 307q5 4 10 0M258 307q5 4 10 0" stroke="#2b160c" stroke-width="3" fill="none"/><rect x="234" y="314" width="32" height="24" rx="12" fill="#9a6840"/><path d="M226 286Q245 250 276 274Q262 276 270 286Z" fill="#c2325b"/><circle cx="277" cy="275" r="6" fill="#fff"/></g>
+  </svg>
+  <p class="hand" id="treeline" aria-live="polite">Tap the tree 12 times. The capybara is supervising.</p>
+</section>
+
 <section id="mirror">
-  <div class="eyebrow">Floor 3 · The honest mirror</div>
+  <div class="eyebrow">Floor 6 · The honest mirror</div>
   <h2>Now, about <em>those eyes</em></h2>
   <div class="moons" id="moons" aria-hidden="true">✦☾✦</div>
   <svg id="face" viewBox="0 0 300 240" role="img" aria-label="A capybara smiling">
-    <ellipse cx="80" cy="45" rx="19" ry="25" fill="#8a5a36"/><ellipse cx="220" cy="45" rx="19" ry="25" fill="#8a5a36"/>
+    <ellipse class="ear" cx="80" cy="45" rx="19" ry="25" fill="#8a5a36"/><ellipse class="ear" cx="220" cy="45" rx="19" ry="25" fill="#8a5a36"/>
     <rect x="62" y="35" width="176" height="195" rx="78" fill="#b57e4f"/>
     <path id="eyeL" stroke="#2b160c" stroke-width="7" fill="none" stroke-linecap="round"/><path id="eyeR" stroke="#2b160c" stroke-width="7" fill="none" stroke-linecap="round"/>
     <rect x="102" y="122" width="96" height="80" rx="38" fill="#9a6840"/>
@@ -168,6 +241,8 @@ input[type=range]{width:min(300px,80vw);accent-color:var(--gold);height:32px}
     <h1>Merry Christmas,<br><em class="her">pretty girl</em></h1>
     <p>I hope your year is full of new dresses, hot momos, and so many happy days that your eyes keep disappearing into little moons.</p>
     <p class="hand">You don't have to dress up to be pretty.<br>But it's very fun to watch you do it. ♡</p>
+    <div id="secret"><h3>🎁 The secret gift</h3><p style="margin-top:8px">All six stamps! Show this to claim:<br><b>one momo date + one shopping trip</b><br>where I hold the bags and say you look pretty. Every time.</p></div>
+    <p class="eyebrow" id="hint"></p>
     <button class="btn" id="again">Shower me with more snow</button>
   </div>
 </section>
@@ -205,6 +280,15 @@ $('#open').onclick=()=>{
   setTimeout(()=>$('#fitting').scrollIntoView(),1400);
 };
 
+// stamps
+const got=new Set();
+function stamp(k){if(got.has(k))return;got.add(k);$('#stamps').textContent=`♡ ${got.size}/6 stamps`;burst(35);secret()}
+function secret(){$('#secret').classList.toggle('show',got.size===6);$('#hint').textContent=got.size<6?`Collect ${6-got.size} more stamps upstairs for a secret gift`:''}
+secret();
+function pop(px,py,t){const s=document.createElement('span');s.className='pop';s.textContent=t;s.style.left=px+'px';s.style.top=py+'px';document.body.append(s);setTimeout(()=>s.remove(),1100)}
+$('#model').onclick=e=>{const m=$('#model');m.classList.remove('jump');void m.getBoundingClientRect();m.classList.add('jump');
+  ['♡','✨','🎄'].forEach((t,i)=>pop(e.clientX-30+i*28,e.clientY-20,t))};
+
 // fitting room
 const items={santa:['Santa hat',"Festive. Iconic. The North Pole called, they want to hire her."],
   tiara:['Tiara',"A crown? Correct. Some people are just born to wear one (hi)."],
@@ -214,12 +298,12 @@ const items={santa:['Santa hat',"Festive. Iconic. The North Pole called, they wa
   pearls:['Pearls',"Classy. She's now only accepting compliments in French."],
   scarf:['Scarf',"Cosy chic. Perfect for a December momo run."],
   bags:['Shopping bags',"Retail therapy complete. Zero regrets, several receipts."]};
-const hats=['santa','tiara','bow'];
+const hats=['santa','tiara','bow'];const rackUse=new Set();
 function wear(k,on){$(`[data-k=${k}]`).classList.toggle('on',on);$(`[data-i=${k}]`).setAttribute('aria-pressed',on)}
 for(const [k,[label,line]] of Object.entries(items)){
   const b=document.createElement('button');b.className='chip';b.dataset.i=k;b.textContent=label;b.setAttribute('aria-pressed','false');
   b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';if(on&&hats.includes(k))hats.forEach(h=>wear(h,false));
-    wear(k,on);$('#verdict').textContent=on?line:"Taking it off? Bold. She trusts your taste."};
+    wear(k,on);if(rackUse.add(k).size>=3)stamp('dress');$('#model').dispatchEvent(new MouseEvent('click',{clientX:innerWidth/2,clientY:b.getBoundingClientRect().top-160}));$('#verdict').textContent=on?line:"Taking it off? Bold. She trusts your taste."};
   $('#rack').append(b);
 }
 
@@ -233,18 +317,69 @@ const wishes=["May every outfit you try on fit like it was made for you.",
 const spots=[[50,20],[77,35],[77,66],[50,80],[23,66],[23,35]];let eaten=new Set();
 const momo=`<svg viewBox="0 0 100 90"><ellipse cx="50" cy="80" rx="42" ry="7" fill="#0002"/><path d="M8 62C8 34 34 30 50 8C66 30 92 34 92 62C92 86 8 86 8 62Z" fill="#fff1da" stroke="#d9b88c" stroke-width="3"/><path d="M50 12Q42 30 28 40M50 12Q50 28 48 40M50 12Q58 30 72 40" stroke="#d9b88c" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M33 59q5 4 10 0M57 59q5 4 10 0M45 66q5 5 10 0" stroke="#4a2a1a" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#ff8fa3" opacity=".7"><circle cx="26" cy="66" r="6"/><circle cx="74" cy="66" r="6"/></g></svg>`;
 spots.forEach(([l,t],i)=>{const b=document.createElement('button');b.className='momo';b.style.left=l+'%';b.style.top=t+'%';b.innerHTML=momo;b.setAttribute('aria-label','Momo '+(i+1));b.disabled=true;
-  b.onclick=()=>{b.classList.add('done');eaten.add(i);$('#wish').textContent=wishes[i];if(eaten.size===6){burst(60);$('#wish').textContent=wishes[i]+" (All six opened. All six yours.)"}};
+  b.onclick=()=>{b.classList.add('done');eaten.add(i);$('#wish').textContent=wishes[i];if(eaten.size===6){stamp('momo');$('#wish').textContent=wishes[i]+" (All six opened. All six yours.)"}};
   $('#steamer').append(b)});
 $('#lid').onclick=()=>{$('#lid').classList.add('off');$('#lid').disabled=true;document.querySelectorAll('.momo').forEach(m=>m.disabled=false);$('#wish').textContent="Tap a momo."};
 
 // smile: little eyes turn into crescent moons
-function smile(){const s=$('#smile').value/100,y=100-17*s;
+function smile(){const s=$('#smile').value/100,y=100-17*s;if(s>.95)stamp('smile');
   $('#eyeL').setAttribute('d',`M102 100Q114 ${y} 126 100`);$('#eyeR').setAttribute('d',`M174 100Q186 ${y} 198 100`);
   $('#mouth').setAttribute('d',`M132 180Q150 ${181+22*s} 168 180`);
   $('#blush').style.opacity=.2+.7*s;$('#moons').style.opacity=s;
   $('#eyes').textContent=s<.05?"Small eyes. Capybaras have them too, and the whole internet adores them."
     :s<.5?"Keep going…":s<.95?"There it is. Watch them curve.":"Little crescent moons. Big eyes can't do that. This is my favourite part of your face."}
 $('#smile').oninput=smile;smile();
+
+// momo rain
+const g=$('#game'),q=g.getContext('2d');
+let px=170,drops=[],pts=0,end=0,last=0,spawn=0,running=false,key=0;
+function capy(cx,t){const b=Math.sin(t/120)*(running?2:1);q.save();q.translate(cx,372+b);
+  const o=(c,x,y,a,d)=>{q.fillStyle=c;q.beginPath();q.ellipse(x,y,a,d,0,0,7);q.fill()};
+  o('#8a5a36',-24,-30,8,11);o('#8a5a36',24,-30,8,11);o('#b57e4f',0,4,37,37);o('#9a6840',0,15,22,17);
+  o('#2b160c',-8,11,3,4);o('#2b160c',8,11,3,4);o('#ff8fa3',-26,5,6,4);o('#ff8fa3',26,5,6,4);
+  q.strokeStyle='#2b160c';q.lineWidth=3;q.beginPath();q.arc(-15,-8,5,3.4,6);q.stroke();q.beginPath();q.arc(15,-8,5,3.4,6);q.stroke();
+  q.fillStyle='#c2325b';q.beginPath();q.moveTo(-24,-28);q.quadraticCurveTo(0,-66,34,-42);q.lineTo(24,-28);q.fill();
+  o('#fff',0,-28,28,6);o('#fff',35,-42,7,7);q.restore()}
+function scene(t){q.clearRect(0,0,340,420);q.fillStyle='#fff';
+  for(let i=0;i<30;i++)q.fillRect((i*97)%340,(i*53+t/40)%420,2,2);
+  q.fillRect(0,410,340,10);q.font='30px serif';q.textAlign='center';q.textBaseline='middle';
+  for(const d of drops)q.fillText(d.t,d.x,d.y);
+  capy(px,t)}
+function tick(t){const dt=Math.min((t-last)/16.7,3);last=t;px=Math.max(36,Math.min(304,px+key*7*dt));
+  if(t>spawn){const r=Math.random();drops.push({x:30+Math.random()*280,y:-20,t:r<.62?'🥟':r<.8?'🎁':'🪨',v:2.5+Math.random()*1.8});spawn=t+480}
+  drops=drops.filter(d=>{d.y+=d.v*dt;
+    if(d.y>335&&d.y<390&&Math.abs(d.x-px)<44){pts=Math.max(0,pts+(d.t==='🥟'?1:d.t==='🎁'?3:-2));
+      const b=g.getBoundingClientRect();pop(b.left+d.x*b.width/340,b.top+b.height*.72,d.t==='🪨'?'-2':d.t==='🎁'?'+3':'+1');return false}
+    return d.y<430});
+  scene(t);const left=Math.max(0,Math.ceil((end-t)/1000));$('#score').textContent=`Score ${pts} · ${left}s`;
+  if(t<end)requestAnimationFrame(tick);else{running=false;drops=[];scene(t);$('#play').hidden=false;$('#play').textContent='Play again';
+    $('#score').textContent=`${pts} points! `+(pts>=25?'Momo queen. Bow down.':pts>=12?'Very respectable snacking.':'The capybara says it was rigged.');stamp('catch')}}
+$('#play').onclick=()=>{running=true;pts=0;drops=[];$('#play').hidden=true;last=performance.now();end=last+25000;spawn=0;requestAnimationFrame(tick)};
+function move(e){const b=g.getBoundingClientRect();px=Math.max(36,Math.min(304,(e.clientX-b.left)*340/b.width));if(!running)scene(0)}
+g.onpointerdown=e=>{g.setPointerCapture(e.pointerId);move(e)};g.onpointermove=move;
+addEventListener('keydown',e=>{if(running&&/Arrow(Left|Right)/.test(e.key)){e.preventDefault();key=e.key==='ArrowLeft'?-1:1}});
+addEventListener('keyup',()=>key=0);
+scene(0);
+
+// pairs
+let first=null,busy=false,found=0,tries=0;
+'👗👜👠🥟💄🎄👗👜👠🥟💄🎄'.match(/./gu).map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).forEach(([,v],i)=>{
+  const b=document.createElement('button');b.className='card';b.setAttribute('aria-label','Card '+(i+1));
+  b.onclick=()=>{if(busy||b.classList.contains('up'))return;b.classList.add('up');b.innerHTML=`<span>${v}</span>`;b.setAttribute('aria-label',v);
+    if(!first){first=b;return}tries++;
+    if(first.textContent===v){first=null;found++;$('#moves').textContent='A match! Great taste.';
+      if(found===6){$('#moves').textContent=`All pairs in ${tries} tries. Stylist-level memory.`;stamp('match')}}
+    else{busy=true;const a=first;first=null;setTimeout(()=>{[a,b].forEach((c,n)=>{c.classList.remove('up');c.innerHTML='';c.setAttribute('aria-label','Hidden card')});busy=false},800)}};
+  $('#cards').append(b)});
+
+// tree
+const slots=[[150,95],[125,135],[176,130],[150,175],[105,200],[192,198],[140,225],[80,285],[172,260],[120,265],[215,245],[180,295]];
+let hung=0;
+function hang(){if(hung>=12){burst(50);return}const [ox,oy]=slots[hung],col=['#ff5c8a','#f2c56b','#6fd3ff','#fff6ec'][hung%4];
+  $('#orns').insertAdjacentHTML('beforeend',`<g class="orn"><path d="M${ox} ${oy-16}v8" stroke="#fff6" stroke-width="2"/><circle cx="${ox}" cy="${oy}" r="10" fill="${col}"/></g>`);hung++;
+  $('#treeline').textContent=hung<12?`${12-hung} to go…`:'Lights on! The prettiest tree, decorated by the prettiest person.';
+  if(hung===12){$('#tree').classList.add('lit');$('#star').setAttribute('fill','#ffe27a');stamp('tree')}}
+$('#tree').onclick=hang;$('#tree').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hang()}};
 
 $('#print').onclick=()=>{$('#print').hidden=true;$('#receipt').classList.add('print');
   setTimeout(()=>{$('#finale').classList.add('show');burst()},still?0:2800)};
