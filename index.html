@@ -5,7 +5,7 @@
 <title>Maison Capybara</title>
 <meta name="claude:search" content="An interactive Christmas greeting card styled as a tiny boutique. Open a shopping bag, dress up a capybara, lift the lid of a momo steamer for wishes, make the capybara smile, and print a gift receipt.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Caveat:wght@500;700&family=Courier+Prime&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Caveat:wght@500;700&family=Courier+Prime&display=swap" rel="stylesheet">
 <style>
 :root{--night:#2a0f2e;--plum:#4a1942;--berry:#c2325b;--blush:#ffd6de;--cream:#fff6ec;--gold:#f2c56b;--pine:#1f5c4a}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -106,6 +106,45 @@ input[type=range]::-moz-range-thumb{width:52px;height:52px;border:0;cursor:grab;
 #secret{display:none;background:var(--cream);color:var(--plum);border-radius:20px;padding:22px;max-width:330px;border:4px dashed var(--berry)}
 #secret.show{display:block;animation:rise 1s both}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* scrapbook skin */
+:root{--ink:#4a2c20;--paper:#fdf3e1}
+body{font-family:Gaegu,'Comic Sans MS',cursive;font-size:1.18rem;color:var(--ink);background:var(--paper)}
+section{background:var(--paper) radial-gradient(#4a2c2014 1.2px,transparent 1.6px) 0 0/22px 22px;position:relative}
+#fitting,#match,#mirror{background-color:#ffe3e4}
+#momos,#deco{background-color:#e4f0dc}
+#catch,#checkout{background-color:#e2ecf6}
+main section::before{content:"";position:absolute;top:-13px;left:50%;width:130px;height:27px;margin-left:-65px;background:#f2c56bb0;transform:rotate(-3deg);z-index:2}
+main section:nth-of-type(even)::before{background:#ee8fa6aa;transform:rotate(4deg)}
+h1,h2,h3{font-weight:700}
+h2{transform:rotate(-1.5deg)}
+em{font-style:normal;font-family:Caveat,cursive;font-size:1.18em;color:var(--berry);text-decoration:underline wavy #f2c56b 3px;text-underline-offset:7px}
+p{opacity:1}
+.hand{color:#a52a52;font-size:1.75rem}
+.eyebrow{font-family:Caveat,cursive;font-size:1.35rem;letter-spacing:0;text-transform:none;color:var(--pine);transform:rotate(-2deg)}
+.btn,.chip,#stamps{border:2.5px solid var(--ink);border-radius:24px 15px 26px 14px/15px 26px 14px 24px;box-shadow:3px 4px 0 var(--ink)}
+.btn{background:#ffd97d;color:var(--ink)}
+.btn:active,.chip:active{transform:translate(3px,4px);box-shadow:none}
+.chip{background:#fff}
+.chip[aria-pressed=true]{background:#ffd97d;border-color:var(--ink);color:var(--ink)}
+.arch{border:3px solid var(--ink);box-shadow:8px 9px 0 #4a2c2030;background:#fff6f0;padding:14px 8px 0;border-radius:190px 170px 14px 20px/190px 180px 16px 14px}
+#game{border:3px solid var(--ink);box-shadow:8px 9px 0 #4a2c2030;background:linear-gradient(#6f86b8,#c99ab8)}
+.card{background:#ee8fa6;border:2.5px solid var(--ink);box-shadow:3px 4px 0 var(--ink)}
+.card:nth-child(3n){rotate:2deg}.card:nth-child(3n+1){rotate:-2deg}
+.card.up{background:#fff}
+.receipt{color:var(--ink);box-shadow:6px 8px 0 #4a2c2030;rotate:-1.5deg}
+#secret{box-shadow:6px 8px 0 #4a2c2030;rotate:1.5deg}
+.ear,#peek>rect,#model .breathe>ellipse:not(.ear),#model .breathe>rect,#head>rect,#sleigh rect,#sleigh ellipse,.breathe>rect{stroke:var(--ink);stroke-width:3.5px}
+#model ellipse[opacity]{stroke:none}
+#tree>path{stroke:var(--ink)}
+.stage::before{background:radial-gradient(circle,#ffd45e99,#ff8fa344 45%,transparent 70%)}
+input[type=range]{background-color:#fff;border:2.5px solid var(--ink);height:20px}
+.scale{font-size:1rem}
+.scale span{opacity:.55}
+#tree:focus:not(:focus-visible){outline:none}
+.scale span.now{color:var(--berry)}
+.moons{color:#e0a020}
+.tape-note{background:#fff3a8;padding:14px 18px;max-width:270px;rotate:-2.5deg;box-shadow:3px 5px 0 #4a2c2026;font-family:Caveat,cursive;font-size:1.45rem;line-height:1.15}
 </style>
 </head>
 <body class="locked">
@@ -123,9 +162,9 @@ input[type=range]::-moz-range-thumb{width:52px;height:52px;border:0;cursor:grab;
 </svg>
 
 <section id="cover">
-  <div class="eyebrow">Maison Capybara · Christmas Eve</div>
-  <h1>A tiny boutique,<br><em>open for one.</em></h1>
-  <p>Only one customer is on the guest list tonight, <b class="her">pretty girl</b>.</p>
+  <div class="eyebrow">psst. it's christmas eve</div>
+  <h1>I made you<br>a <em>little shop</em></h1>
+  <p>it has one customer. it's you, <b class="her">pretty girl</b>.<br>the staff is a capybara. be nice to her.</p>
   <button id="open" aria-label="Open your shopping bag">
     <svg id="bag" viewBox="0 0 240 270">
       <path d="M80 112C80 40 160 40 160 112" fill="none" stroke="#f2c56b" stroke-width="8"/>
@@ -142,14 +181,14 @@ input[type=range]::-moz-range-thumb{width:52px;height:52px;border:0;cursor:grab;
       <text x="120" y="232" text-anchor="middle" fill="#f2c56b" font-size="18">✦ ✦ ✦</text>
     </svg>
   </button>
-  <div class="eyebrow" id="tap">tap the bag</div>
+  <div class="eyebrow" id="tap">go on, poke the bag ↑</div>
 </section>
 
 <main>
 <div id="stamps" aria-live="polite">♡ 0/6 stamps</div>
 <section id="fitting">
-  <div class="eyebrow">Floor 1 · The fitting room</div>
-  <h2>Your stylist needs <em>your opinion</em></h2>
+  <div class="eyebrow">first, very important business</div>
+  <h2>help her get <em>dressed</em></h2>
   <div class="arch">
     <svg id="model" class="tappable" viewBox="0 0 300 320" role="img" aria-label="A capybara trying on outfits">
       <ellipse cx="150" cy="300" rx="100" ry="12" fill="#0002"/><g class="breathe">
@@ -173,37 +212,37 @@ input[type=range]::-moz-range-thumb{width:52px;height:52px;border:0;cursor:grab;
       </g>
     </svg>
   </div>
-  <div class="eyebrow">psst, tap her</div>
+  <div class="eyebrow">(you can tickle her)</div>
   <div class="rack" id="rack"></div>
-  <p class="hand" id="verdict" aria-live="polite">Pick something. She refuses to step out until you do.</p>
+  <p class="hand" id="verdict" aria-live="polite">she has nothing to wear. (she has 8 things.)</p>
 </section>
 
 <section id="momos">
-  <div class="eyebrow">Floor 2 · The momo counter</div>
-  <h2>Six momos, <em>six wishes</em></h2>
+  <div class="eyebrow">snack break, obviously</div>
+  <h2>i saved you <em>six momos</em></h2>
   <div class="steamer" id="steamer"><button id="lid"><span>Lift the lid</span></button></div>
-  <p class="hand" id="wish" aria-live="polite">Freshly steamed. No sharing required.</p>
+  <p class="hand" id="wish" aria-live="polite">there's a wish inside each one. no, i didn't eat any.</p>
 </section>
 
 <section id="catch">
-  <div class="eyebrow">Floor 3 · The rooftop</div>
-  <h2>Momo <em>rain</em></h2>
-  <p>Drag the capybara. Catch momos (+1) and gifts (+3). Dodge the coal.</p>
+  <div class="eyebrow">uh oh. weather</div>
+  <h2>it's raining <em>momos</em></h2>
+  <p>drag her around. momo +1, gift +3, coal is rude (-2).</p>
   <canvas id="game" width="340" height="420" aria-label="Catching game. Use the arrow keys or drag."></canvas>
   <button class="btn" id="play">Start the momo rain</button>
   <p class="hand" id="score" aria-live="polite">25 seconds. Eat responsibly.</p>
 </section>
 
 <section id="match">
-  <div class="eyebrow">Floor 4 · The dressing table</div>
-  <h2>Find the <em>pairs</em></h2>
+  <div class="eyebrow">she made a mess</div>
+  <h2>find her <em>other shoe</em><br>(and stuff)</h2>
   <div class="cards" id="cards"></div>
   <p class="hand" id="moves" aria-live="polite">Six pairs of your favourite things.</p>
 </section>
 
 <section id="deco">
-  <div class="eyebrow">Floor 5 · The Christmas window</div>
-  <h2>Dress up <em>the tree</em></h2>
+  <div class="eyebrow">the tree looks sad</div>
+  <h2>make it <em>pretty</em>, like you</h2>
   <svg id="tree" viewBox="0 0 300 360" role="button" tabindex="0" aria-label="Christmas tree. Tap to hang ornaments.">
     <rect x="132" y="300" width="36" height="40" fill="#7c4f2f"/>
     <path d="M150 40L225 145H190L255 230H215L280 310H20L85 230H45L110 145H75Z" fill="#1f5c4a" stroke="#2f8066" stroke-width="5" stroke-linejoin="round"/>
@@ -215,8 +254,9 @@ input[type=range]::-moz-range-thumb{width:52px;height:52px;border:0;cursor:grab;
 </section>
 
 <section id="mirror">
-  <div class="eyebrow">Floor 6 · The honest mirror</div>
-  <h2>Now, about <em>those eyes</em></h2>
+  <div class="eyebrow">ok, being serious for a sec</div>
+  <h2>about your <em>eyes</em>...</h2>
+  <div class="tape-note">you think they're small.<br>watch what they do when you smile.</div>
   <div class="moons" id="moons" aria-hidden="true">✦☾✦</div>
   <div class="stage" id="stage"><svg id="face" viewBox="0 0 300 240" role="img" aria-label="A capybara. Drag up to make her smile, tap a cheek to boop."><g id="head">
     <ellipse class="ear" cx="80" cy="45" rx="19" ry="25" fill="#8a5a36"/><ellipse class="ear" cx="220" cy="45" rx="19" ry="25" fill="#8a5a36"/>
@@ -234,8 +274,8 @@ input[type=range]::-moz-range-thumb{width:52px;height:52px;border:0;cursor:grab;
 </section>
 
 <section id="checkout">
-  <div class="eyebrow">Ground floor · Checkout</div>
-  <h2>Your total, <em class="her">pretty girl</em></h2>
+  <div class="eyebrow">last stop, i promise</div>
+  <h2>time to pay up, <em class="her">pretty girl</em></h2>
   <button class="btn" id="print">Print my receipt</button>
   <div class="receipt" id="receipt">
     <h3>MAISON CAPYBARA</h3>
@@ -277,13 +317,16 @@ function size(){c.width=innerWidth;c.height=innerHeight}
 size();addEventListener('resize',size);
 const flake=()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2+.6,v:Math.random()*.6+.25,p:Math.random()*6});
 for(let i=0;i<70;i++)bits.push(flake());
-function burst(n=110){if(still)return;const col=['#f2c56b','#ffd6de','#ff5c8a','#fff'],icon=['♡','✦','🥟','🛍️','❄'];
-  for(let i=0;i<n;i++)bits.push({x:Math.random()*c.width,y:-Math.random()*c.height*.8,v:Math.random()*3+2,p:Math.random()*6,t:icon[i%5],c:col[i%4],burst:1})}
+function burst(n=110){if(still)return;const col=['#e2557d','#f2b63c','#6aa37f','#7f9fd0'];
+  for(let i=0;i<n;i++)bits.push({x:Math.random()*c.width,y:-Math.random()*c.height*.8,v:Math.random()*3+2,p:Math.random()*6,heart:i%2,c:col[i%4],burst:1})}
 function draw(){x.clearRect(0,0,c.width,c.height);
   bits=bits.filter(b=>!b.burst||b.y<c.height+30);
   for(const b of bits){b.y+=b.v;b.p+=.02;b.x+=Math.sin(b.p)*.4;
-    if(b.burst){x.fillStyle=b.c;x.font='18px serif';x.fillText(b.t,b.x,b.y)}
-    else{if(b.y>c.height)b.y=-5;x.fillStyle='#ffffffaa';x.beginPath();x.arc(b.x,b.y,b.r,0,7);x.fill()}}
+    if(b.burst){x.save();x.translate(b.x,b.y);x.rotate(Math.sin(b.p*3));x.fillStyle=b.c;x.beginPath();
+      if(b.heart){x.moveTo(0,7);x.bezierCurveTo(-13,-2,-6,-11,0,-4);x.bezierCurveTo(6,-11,13,-2,0,7)}
+      else for(let k=0;k<10;k++){const a=k*Math.PI/5,r=k%2?3.5:8;x.lineTo(Math.sin(a)*r,-Math.cos(a)*r)}
+      x.fill();x.restore()}
+    else{if(b.y>c.height)b.y=-5;x.fillStyle='#8fb3d9aa';x.beginPath();x.arc(b.x,b.y,b.r,0,7);x.fill()}}
   if(!still)requestAnimationFrame(draw)}
 draw();
 
@@ -304,14 +347,14 @@ $('#model').onclick=e=>{const m=$('#model');m.classList.remove('jump');void m.ge
   ['♡','✨','🎄'].forEach((t,i)=>pop(e.clientX-30+i*28,e.clientY-20,t))};
 
 // fitting room
-const items={santa:['Santa hat',"Festive. Iconic. The North Pole called, they want to hire her."],
-  tiara:['Tiara',"A crown? Correct. Some people are just born to wear one (hi)."],
-  bow:['Pink bow',"One bow and suddenly she's unbearably cute. Sound familiar?"],
-  shades:['Shades',"Too glamorous for this mall. Paparazzi outside."],
-  dress:['Party dress',"She twirled. Twice. You taught her that."],
-  pearls:['Pearls',"Classy. She's now only accepting compliments in French."],
-  scarf:['Scarf',"Cosy chic. Perfect for a December momo run."],
-  bags:['Shopping bags',"Retail therapy complete. Zero regrets, several receipts."]};
+const items={santa:['Santa hat',"ho ho ho. santa is nervous about his job now."],
+  tiara:['Tiara',"she says she was born for this. reminds me of someone."],
+  bow:['Pink bow',"ok that's illegally cute."],
+  shades:['Shades',"no autographs please."],
+  dress:['Party dress',"she twirled. then she got dizzy. then she twirled again."],
+  pearls:['Pearls',"very fancy. she won't talk to us anymore."],
+  scarf:['Scarf',"warm neck, happy capy, momo run approved."],
+  bags:['Shopping bags',"'i only went to look' (her, holding two bags)"]};
 const hats=['santa','tiara','bow'];const rackUse=new Set();
 function wear(k,on){$(`[data-k=${k}]`).classList.toggle('on',on);$(`[data-i=${k}]`).setAttribute('aria-pressed',on)}
 for(const [k,[label,line]] of Object.entries(items)){
